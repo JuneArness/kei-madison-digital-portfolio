@@ -1,0 +1,5 @@
+# Preview build: keep search engines out until Kei approves the site.
+# To launch: replace the two lines below with "User-agent: *" and "Allow: /",
+# and remove the robots "noindex" meta line from each page.
+User-agent: *
+Disallow: /
