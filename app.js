@@ -59,7 +59,8 @@
   if (tl) {
     var items = (C.timeline || []).filter(shown);
     tl.innerHTML = items.map(function (t) {
-      return '<li class="tl" data-era="' + esc(t.era) + '"><span class="tag ' + esc(t.era) + '">' + esc(ERA[t.era] || t.era) + '</span><span class="when">' + esc(t.when) + "</span><h3>" + esc(t.title) + "</h3><p>" + esc(t.text) + "</p>" + sourceLinks(t.sources) + "</li>";
+      var pic = t.photo && /^[a-z0-9._-]+\.jpg$/.test(t.photo) ? '<img class="tl-pic" src="./' + esc(t.photo) + '" alt="" loading="lazy" decoding="async">' : "";
+      return '<li class="tl' + (pic ? " has-pic" : "") + '" data-era="' + esc(t.era) + '">' + pic + '<div><span class="tag ' + esc(t.era) + '">' + esc(ERA[t.era] || t.era) + '</span><span class="when">' + esc(t.when) + "</span><h3>" + esc(t.title) + "</h3><p>" + esc(t.text) + "</p>" + sourceLinks(t.sources) + "</div></li>";
     }).join("");
     var count = $("[data-pending-count]"), pend = (C.timeline || []).filter(function (t) { return !t.verified; }).length;
     if (count) count.textContent = SHOW_ALL ? "Preview mode: unconfirmed items are showing." : "";
@@ -90,30 +91,33 @@
 
   /* ---- photos from the database (hero portrait + gallery) ---- */
   var gal = $("[data-gallery]"), hero = $("[data-hero-photo]");
-  if ((gal || hero) && A) {
-    A.photos().then(function (list) {
-      list = list || [];
+  var BUILT = (C.photos || []).filter(function (p) { return /^[a-z0-9._-]+\.(jpg|jpeg|png|webp)$/.test(p.src || ""); })
+    .map(function (p) { return { url: "./" + p.src, title: p.title, caption: p.caption, alt: p.alt, credit: p.credit }; });
+  if (gal || hero) {
+    (A ? A.photos() : Promise.resolve([])).catch(function () { return []; }).then(function (dbList) {
+      var db = (dbList || []).map(function (p) { return { url: A.photoUrl(p.path), title: p.title, caption: p.caption, alt: p.alt, credit: p.credit, is_hero: p.is_hero }; });
+      var list = BUILT.concat(db);
       var heroPic = list.filter(function (p) { return p.is_hero; })[0];
       if (hero && heroPic) {
-        hero.innerHTML = '<img src="' + esc(A.photoUrl(heroPic.path)) + '" alt="' + esc(heroPic.alt || C.name) + '">';
+        hero.innerHTML = '<img src="' + esc(heroPic.url) + '" alt="' + esc(heroPic.alt || C.name) + '">';
       }
       if (!gal) return;
       if (!list.length) return;
       gal.innerHTML = list.map(function (p, i) {
-        return '<li><figure><button type="button" data-open="' + i + '" aria-label="Open photo: ' + esc(p.title) + '"><img src="' + esc(A.photoUrl(p.path)) + '" alt="' + esc(p.alt || p.title) + '" loading="lazy" decoding="async"></button><figcaption><b>' + esc(p.title) + "</b>" + (p.caption ? esc(p.caption) : "") + (p.credit ? "<br><small>Photo: " + esc(p.credit) + "</small>" : "") + "</figcaption></figure></li>";
+        return '<li><figure><button type="button" data-open="' + i + '" aria-label="Open photo: ' + esc(p.title) + '"><img src="' + esc(p.url) + '" alt="' + esc(p.alt || p.title) + '" loading="lazy" decoding="async"></button><figcaption><b>' + esc(p.title) + "</b>" + (p.caption ? esc(p.caption) : "") + (p.credit ? "<br><small>Photo: " + esc(p.credit) + "</small>" : "") + "</figcaption></figure></li>";
       }).join("");
       gal.addEventListener("click", function (e) {
         var b = e.target.closest("[data-open]"); if (!b) return;
         var p = list[+b.getAttribute("data-open")], box = document.createElement("div");
         box.className = "lightbox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", p.title);
-        box.innerHTML = '<div><img src="' + esc(A.photoUrl(p.path)) + '" alt="' + esc(p.alt || p.title) + '"><p>' + esc(p.title) + (p.caption ? " · " + esc(p.caption) : "") + '</p></div><button class="btn btn-gold btn-sm" type="button">Close</button>';
+        box.innerHTML = '<div><img src="' + esc(p.url) + '" alt="' + esc(p.alt || p.title) + '"><p>' + esc(p.title) + (p.caption ? " · " + esc(p.caption) : "") + '</p></div><button class="btn btn-gold btn-sm" type="button">Close</button>';
         function close() { box.remove(); document.removeEventListener("keydown", key); b.focus(); }
         function key(ev) { if (ev.key === "Escape") close(); }
         box.addEventListener("click", function (ev) { if (ev.target === box || ev.target.tagName === "BUTTON") close(); });
         document.addEventListener("keydown", key);
         document.body.appendChild(box); $("button", box).focus();
       });
-    }).catch(function () {});
+    });
   }
 
   /* ---- contact form ---- */

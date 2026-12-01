@@ -55,6 +55,13 @@ If a link turns up later for any of these (a roster, article or box score), add 
 
 ### Photos
 
+Kei's photos are built into the site (no database needed) and listed in `data.js` under `photos`:
+`kei-dunk-all-american.jpg`, `kei-portrait.jpg` (cropped from The Village99 graphic), `kei-dunk-22.jpg`, `kei-village99-feature.jpg`, `kei-headshot.jpg`.
+They appear on the home page (hero, At a glance card, photo strip, call-to-action), at the top of the Journey, Media, Press and Contact pages, beside four Journey milestones, and in the Media gallery. `og-image.jpg` is the preview picture when the site is shared.
+
+These files are small (110–425 pixels wide), so they look soft on big screens. Ask Kei for the original, full-size photos and replace the files with the same names.
+
+
 Press photos (UPI, Getty, Alamy) belong to the photographers and agencies, so the site **links** to them instead of copying them. Kei's own photos go in through **Admin > Photos**, and the uploader must tick a box confirming Kei owns them or has permission.
 
 ---

@@ -100,7 +100,7 @@ window.KEI = {
   timeline: [
     { era: "prep", when: "1998", title: "Indiana University signee",
       text: "Signed a national letter of intent with Indiana University as a 6'8\" forward from Shelby County High School in Columbiana, Alabama.",
-      sources: ["iu1998"], verified: true },
+      photo: "kei-dunk-all-american.jpg", sources: ["iu1998"], verified: true },
     { era: "prep", when: "1999–2001", title: "Iowa Western Community College",
       text: "Averaged 15.6 points and 9.7 rebounds at Iowa Western Community College, then 12.1 points, 10.4 rebounds and 2.8 blocks a game at Okaloosa-Walton.",
       sources: ["firsthand"], verified: true },
@@ -115,7 +115,7 @@ window.KEI = {
       sources: ["cbaDraft2002"], verified: true },
     { era: "pro", when: "Oct 2002", title: "Seattle SuperSonics training camp",
       text: "Earned a spot in the Seattle SuperSonics' 2002 training camp, arriving a month early to get to work, and was one of the team's final cuts.",
-      sources: ["realgm", "hoops2002", "firsthand"], verified: true },
+      photo: "kei-headshot.jpg", sources: ["realgm", "hoops2002", "firsthand"], verified: true },
     { era: "pro", when: "October 2002", title: "Sonics preseason games",
       text: "Played in 7 of the Sonics' 8 preseason games (2.3 points, 3.3 rebounds) under coach Nate McMillan, alongside Gary Payton and Rashard Lewis.",
       sources: ["firsthand"], verified: true },
@@ -130,13 +130,13 @@ window.KEI = {
       sources: ["proballers", "firsthand"], verified: true },
     { era: "intl", when: "2006–2010s", title: "Chile, Dominican Republic and Kosovo",
       text: "Played professionally for Club Deportes Español de Talca in Chile, and in the Dominican Republic and Kosovo: four countries in all, counting Israel.",
-      sources: ["firsthand"], verified: true },
+      photo: "kei-dunk-22.jpg", sources: ["firsthand"], verified: true },
     { era: "community", when: "2019", title: "Co-founded Swish Athletic Club",
       text: "Co-founded Swish Athletic Club with Jeremy Burgin: a youth AAU basketball organization supporting young athletes and their families in Grand Rapids.",
       sources: ["grChamber", "village99Podcast"], verified: true },
     { era: "community", when: "Present", title: "The Village99 board",
       text: "Serves as a trustee of The Village99, a Grand Rapids nonprofit that supports young people and their whole families.",
-      sources: ["firsthand"], verified: true }
+      photo: "kei-portrait.jpg", sources: ["firsthand"], verified: true }
   ],
 
   /* ------------------------------------------------------------------------
@@ -151,6 +151,25 @@ window.KEI = {
 
   // From Kei's draft. Never publish words in someone's mouth he hasn't approved.
   quote: { text: "Every young person deserves someone who sees their potential before the world does.", verified: true },
+
+  /* ------------------------------------------------------------------------
+     7b. PHOTOS BUILT INTO THE SITE (files in this folder)
+     These show in the Media gallery (and around the site) even before the
+     database is connected. Photos added in Admin > Photos show after these.
+     Only use photos Kei owns or has permission to post.
+     ------------------------------------------------------------------------ */
+  photos: [
+    { src: "kei-dunk-all-american.jpg", title: "All-American showcase", caption: "Throwing it down in his #33 all-American jersey.",
+      alt: "Kei Madison dunking in a red and white number 33 all-American jersey", credit: "" },
+    { src: "kei-portrait.jpg", title: "Kei Madison", caption: "At a Village99 event in Grand Rapids.",
+      alt: "Portrait of Kei Madison in a blue suit", credit: "The Village99" },
+    { src: "kei-dunk-22.jpg", title: "Above the rim", caption: "Two hands, number 22.",
+      alt: "Kei Madison dunking with both hands in a green number 22 jersey", credit: "" },
+    { src: "kei-village99-feature.jpg", title: "The Village99 feature", caption: "The Village99's profile of Kei's road from Alabama to Grand Rapids.",
+      alt: "The Village99 feature graphic with Kei's portrait and his story", credit: "The Village99" },
+    { src: "kei-headshot.jpg", title: "Pro headshot", caption: "From his playing days.",
+      alt: "Headshot of Kei Madison", credit: "" }
+  ],
 
   /* ------------------------------------------------------------------------
      8. MEDIA ARCHIVE (Media page): links out. We don't copy press photos onto
